@@ -1,6 +1,7 @@
 """Worker: sandboxed trial execution. Fake mode replays presets (pipeline check only)."""
 from __future__ import annotations
 
+import math
 import subprocess
 import tempfile
 import os
@@ -39,7 +40,8 @@ def _parse_metric(out: str) -> float | None:
     for line in reversed(out.strip().splitlines()):
         if line.startswith("METRIC:"):
             try:
-                return float(line.split(":", 1)[1].strip())
+                v = float(line.split(":", 1)[1].strip())
             except ValueError:
                 return None
+            return v if math.isfinite(v) else None  # nan/inf 不是度量，不能拿去比噪声底
     return None

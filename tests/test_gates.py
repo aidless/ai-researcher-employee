@@ -29,3 +29,14 @@ def test_direction_gate_unknown():
 def test_budget_gate():
     assert gates.gate_budget(10, 100)[0]
     assert not gates.gate_budget(101, 100)[0]
+
+
+def test_gates_reject_non_finite_metric():
+    from employee.gates import gate_direction, gate_seeds
+    from employee.models import TrialResult
+
+    inf = [TrialResult("s2", 1, float("inf")), TrialResult("s2", 2, float("inf"))]
+    ok = [TrialResult("s1", 1, 0.5), TrialResult("s1", 2, 0.5)]
+    assert gate_seeds(inf, 2) == (False, "seeds 0<2 (need 2)")
+    assert gate_direction(inf, ok, 0.005)[0] is False
+    assert gate_seeds([TrialResult("s2", 1, float("nan"))], 1)[0] is False
