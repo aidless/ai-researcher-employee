@@ -123,7 +123,7 @@
    "id": "TST-01",
    "axis": "tests/inventory",
    "ok": true,
-   "detail": "8|test_gates.py:4,test_journal.py:2,test_pipeline.py:2"
+   "detail": "14|test_cli.py:2,test_gates.py:5,test_journal.py:4,test_pipeline.py:2,test_worker.py:1"
   }
  ]
 }
