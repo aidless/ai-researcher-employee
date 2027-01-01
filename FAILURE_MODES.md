@@ -27,12 +27,12 @@
 
 ## 回放不是实验
 
-- `run_employee.py` 调用 `run_episode` 时传入 `fake=a.fake or True`。命令行上的 `--fake` 关不掉回放，这条路径到不了真实模型。
+- `run_employee.py` 调用 `run_episode` 时传入 `fake=not a.real`。默认回放，显式传入 `--real` 可以进入非回放分支，仍未接入模型。
 - `employee/worker.py` 的 `run_trial` 在 `fake` 为真时，用阶段下标和 seed 算一个 metric，并标 `llm="fake"`。那个公式只证明接线，不进入 README 的结果。
-- `fake=False` 会把调用方给的代码写进临时目录并用子进程执行，超时时间之外没有容器、系统调用过滤或网络隔离。当前命令行到不了这条路径。
+- `fake=False` 会把调用方给的代码写进临时目录并用子进程执行，超时时间之外没有容器、系统调用过滤或网络隔离。当前管线在这条路径上传入空代码。
 
 ## 仓库里没有的东西
 
 - 没有 `writeup.py`，也没有 `review.py`。以前的文档把它们写成占位实现，那是错的。
-- `requirements.txt` 里只有 pytest 和 PyYAML。PyYAML 只在 `employee/pipeline.py` 的 `load_cfg` 里导入。`make check` 不导入 pytest 或 PyYAML，也不访问网络。
+- `requirements.txt` 里只有 pytest 和 PyYAML。PyYAML 只在 `employee/pipeline.py` 的 `load_cfg` 里导入。`make check` 的命令行测试在子进程中需要 PyYAML。装好依赖后可离线执行。
 - 名字出现在旧文档里的 arx、just-agent、paper-writing-agent、rag-qa、agent-databench 都不是本仓库的依赖，本仓库也不引用它们的内部数字。
